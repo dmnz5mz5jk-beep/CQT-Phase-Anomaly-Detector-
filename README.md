@@ -16,15 +16,6 @@ NISQ（ノイズフルな中規模量子）デバイスやオープン量子系�
 - **残差解析:** 標準的なベースライン減衰と、トポロジカルなアノマリー成分を自動で分離します。
 - **可視化:** 実測値、ベースライン適合値、検出されたアノマリーを比較する、論文・プレゼン用のクリーンなグラフを描画します。
 
-## インストール
-
-リポジトリをクローンし、必要な依存関係をインストールします：
-
-```bash
-git clone [https://github.com/YOUR_USERNAME/CQT-Phase-Anomaly-Detector.git](https://github.com/YOUR_USERNAME/CQT-Phase-Anomaly-Detector.git)
-cd CQT-Phase-Anomaly-Detector
-pip install -r requirements.txt
-
 ## Quick Start
 
 Here is a basic example of how to generate synthetic quantum relaxation data with an injected structural anomaly and detect it using the core module:
@@ -45,3 +36,12 @@ anomalies = detector.detect_anomalies(raw_data, time_axis=t)
 
 # 3. Visualize the results
 visualize.plot_detected_anomalies(t, raw_data, anomalies)
+
+## インストール
+
+リポジトリをクローンし、必要な依存関係をインストールします：
+
+```bash
+git clone [https://github.com/YOUR_USERNAME/CQT-Phase-Anomaly-Detector.git](https://github.com/YOUR_USERNAME/CQT-Phase-Anomaly-Detector.git)
+cd CQT-Phase-Anomaly-Detector
+pip install -r requirements.txt
