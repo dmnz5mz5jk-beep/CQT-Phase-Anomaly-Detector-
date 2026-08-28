@@ -24,3 +24,24 @@ NISQ（ノイズフルな中規模量子）デバイスやオープン量子系�
 git clone [https://github.com/YOUR_USERNAME/CQT-Phase-Anomaly-Detector.git](https://github.com/YOUR_USERNAME/CQT-Phase-Anomaly-Detector.git)
 cd CQT-Phase-Anomaly-Detector
 pip install -r requirements.txt
+
+## Quick Start
+
+Here is a basic example of how to generate synthetic quantum relaxation data with an injected structural anomaly and detect it using the core module:
+
+```python
+import numpy as np
+from cqt_detector import core, visualize
+
+# 1. Generate synthetic quantum relaxation time-series data with an anomaly
+t = np.linspace(0, 10, 1000)
+baseline_decay = np.exp(-t)
+anomaly_signal = 0.05 * np.sin(5 * t) * np.exp(-t / 2)  # Injected geometric anomaly
+raw_data = baseline_decay + anomaly_signal
+
+# 2. Initialize and run the CQT Phase Anomaly Detector
+detector = core.PhaseAnomalyDetector(threshold=0.03)
+anomalies = detector.detect_anomalies(raw_data, time_axis=t)
+
+# 3. Visualize the results
+visualize.plot_detected_anomalies(t, raw_data, anomalies)
